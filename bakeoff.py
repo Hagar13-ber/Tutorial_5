@@ -2,7 +2,7 @@
 
     uv run python bakeoff.py --download              # once: download the search model
     uv run python bakeoff.py                         # corpus/ + queries.yaml
-    uv run python bakeoff.py --queries my-queries.yaml
+    uv run python bakeoff.py --queries my-questions.yaml   # your own question file
     uv run python bakeoff.py --show 3                # what each searcher found for question 3
     uv run python bakeoff.py --grep-only             # no model needed
 

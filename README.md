@@ -2,7 +2,7 @@
 
 Practice repository for the Week 5 exercise of *AI Fluency and Agentic Methods for Engineers* (00560413, Technion).
 Fork it, clone your fork to `~/Tutorial_5`, and follow the slides on the course tutorials page. Everything you do in
-the exercise happens in this repository, and you push it to your fork.
+the exercise happens in this repository.
 
 ## Start
 
@@ -10,10 +10,8 @@ the exercise happens in this repository, and you push it to your fork.
 cd ~/Tutorial_5
 uv sync                                  # install the packages
 uv run python bakeoff.py --download      # download the search model (about 70 MB, once)
-uv run python check.py                   # your mission board
 ```
 
-Run `uv run python check.py` whenever you want: it shows which missions are done.
 
 ## What is here
 
@@ -21,21 +19,17 @@ Run `uv run python check.py` whenever you want: it shows which missions are done
 | --- | --- |
 | `shipping.py`, `tests/` | The web shop's parcel-shipping model, and its tests. |
 | `docs/` | The team's notes. `docs/day-one.md` is what your teammate Dana told you on day one. |
-| `templates/` | Starting points for `AGENTS.md`, `GLOSSARY.md` and the skill. Copy, then fill in. |
-| `skill-prompts.md` | Mission 4: the 5 prompts that test your skill. |
-| `corpus/`, `queries.yaml` | Mission 5: 35 short documents of Café Technion, and 10 test questions. |
-| `my-queries.yaml` | Mission 5: your own questions. |
-| `bakeoff.py` | Mission 5: grep vs. embeddings on the same questions. |
-| `check.py` | The mission board. |
+| `templates/` | Starting points for `AGENTS.md` and `GLOSSARY.md`. Copy, then fill in. |
+| `corpus/`, `queries.yaml` | Mission 4: 35 short documents of Café Technion, and 10 test questions. |
+| `bakeoff.py` | Mission 4: grep vs. embeddings on the same questions. |
 
 ## Missions
 
 1. **Get ready**: fork, clone, `uv sync`, and check that Copilot says `sandbox enabled`.
 2. **The new teammate**: write `AGENTS.md`, so the agent works by the team's rules.
 3. **One word, one meaning**: write `GLOSSARY.md`.
-4. **A recipe that fires**: write a skill, test when it fires, fix it.
-5. **Stump the searcher**: find a question only grep finds, and one only embeddings find.
-6. **Save it**: the agent commits, you check, you push.
+4. **Two ways to search**: run the bake-off, and see when grep wins and when embeddings win.
+5. **Save it**: the agent commits, you check the commit.
 
 ## Is this repository safe?
 
