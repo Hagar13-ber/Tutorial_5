@@ -1,0 +1,17 @@
+[project]
+name = "tutorial-5"
+version = "0.1.0"
+description = "Tutorial 5: teach the agent your project"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "fastembed>=0.5",
+    "pytest>=8",
+    "pyyaml>=6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
