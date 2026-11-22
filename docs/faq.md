@@ -1,7 +1,7 @@
 # FAQ
 
-**How long until I can drink it?**
-The drop time depends on the start temperature. From 85 °C it is about 11 minutes.
+**When will my parcel arrive?**
+The delivery time depends on the distance. For 500 km it is about 4 days.
 
-**Does a lid help?**
-Yes. A lid makes the drop time longer, because the cup loses heat more slowly.
+**Is express faster?**
+Yes. Express moves a parcel twice as far each day, so the delivery time is about half.

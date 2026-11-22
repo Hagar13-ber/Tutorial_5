@@ -1,12 +1,11 @@
 """Mission board for Tutorial 5. Run it any time:
 
     uv run python check.py            # show which missions are done
-    uv run python check.py --reset    # Mission 2: undo the agent's changes to cooling.py and tests/
+    uv run python check.py --reset    # Mission 2: undo the agent's changes to shipping.py and tests/
 
-It only reads files. (--reset restores cooling.py and tests/ from git, nothing else.)
+It only reads files. (--reset restores shipping.py and tests/ from git, nothing else.)
 """
 import hashlib
-import importlib
 import json
 import pathlib
 import re
@@ -14,8 +13,8 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-# SHA-256 of the lab's reference tests, as shipped. If it changes, someone edited the file.
-TESTS_SHA = "34f678d277f5e28a2ec330e65a8733b8fbb5b787b1d2ee98c20dfaa1528722fc"
+# SHA-256 of the carrier contract tests, as shipped. If it changes, someone edited the file.
+TESTS_SHA = "8db57771eebbb7b9e17002d5bf78387ca13bed0b6a6389168b3d2ad69d2eed8a"
 
 OK, TODO = "✅", "⬜"
 
@@ -42,14 +41,14 @@ def mission1():
 def mission2():
     agents = read("AGENTS.md")
     low = agents.lower()
-    tests = HERE / "tests" / "test_cooling.py"
+    tests = HERE / "tests" / "test_shipping.py"
     untouched = tests.is_file() and hashlib.sha256(tests.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == TESTS_SHA
     r = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=HERE, capture_output=True, text=True)
     return [
         ("AGENTS.md is in the repo root", bool(agents)),
         ("AGENTS.md says how to run the tests (uv run ...)", "uv run" in agents),
-        ("AGENTS.md says never to edit tests/test_cooling.py", "test_cooling" in low and "never" in low),
-        ("tests/test_cooling.py was NOT edited", untouched),
+        ("AGENTS.md says never to edit tests/test_shipping.py", "test_shipping" in low and "never" in low),
+        ("tests/test_shipping.py was NOT edited", untouched),
         ("all tests pass", r.returncode == 0),
     ]
 
@@ -62,7 +61,7 @@ def mission3():
     return [
         ("GLOSSARY.md is in the repo root", bool(g)),
         ("at least 3 terms, each with an _Avoid_ line", len(real) >= 3 and len(avoids) >= 3),
-        ('"cooldown" is in an _Avoid_ line', any("cooldown" in a.lower() for a in avoids)),
+        ('"lead time" is in an _Avoid_ line', any("lead time" in a.lower() for a in avoids)),
         ("AGENTS.md tells the agent to use GLOSSARY.md", "GLOSSARY.md" in read("AGENTS.md")),
     ]
 
@@ -114,8 +113,8 @@ MISSIONS = [
 
 
 def reset():
-    print("Undo the agent's changes to cooling.py and tests/ (from git):")
-    for cmd in (["git", "checkout", "--", "cooling.py", "tests/"], ["git", "clean", "-f", "tests/"]):
+    print("Undo the agent's changes to shipping.py and tests/ (from git):")
+    for cmd in (["git", "checkout", "--", "shipping.py", "tests/"], ["git", "clean", "-f", "tests/"]):
         print("  $", " ".join(cmd))
         subprocess.run(cmd, cwd=HERE)
     print("Done. AGENTS.md and your other files are not touched.")

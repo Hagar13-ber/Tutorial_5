@@ -19,7 +19,7 @@ Run `uv run python check.py` whenever you want: it shows which missions are done
 
 | Path | What it is for |
 | --- | --- |
-| `cooling.py`, `tests/` | The coffee cooling model from Tutorial 3, and its tests. |
+| `shipping.py`, `tests/` | The web shop's parcel-shipping model, and its tests. |
 | `docs/` | The team's notes. `docs/day-one.md` is what your teammate Dana told you on day one. |
 | `templates/` | Starting points for `AGENTS.md`, `GLOSSARY.md` and the skill. Copy, then fill in. |
 | `skill-prompts.md` | Mission 4: the 5 prompts that test your skill. |
