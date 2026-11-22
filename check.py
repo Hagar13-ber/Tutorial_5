@@ -115,7 +115,7 @@ def mission6():
         ("committed AGENTS.md, GLOSSARY.md, the skill and disclosure.md", all(f in files for f in need)),
         ('a commit message says "Assisted-by:"', "Assisted-by:" in msgs),
         ("a W05 line in docs/disclosure.md", bool(re.search(r"^- W0?5\b", read("docs/disclosure.md"), re.M))),
-        ("pushed to your fork", ahead == "0"),
+        ("pushed to your fork", ahead == "0" and all(f in files for f in need)),
     ]
 
 
