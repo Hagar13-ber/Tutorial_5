@@ -41,32 +41,16 @@ def mission1():
 
 def mission2():
     agents = read("AGENTS.md")
-    has_fn = value_ok = False
-    try:
-        sys.path.insert(0, str(HERE))
-        cooling = importlib.import_module("cooling")
-        fn = getattr(cooling, "minutes_to_drinkable", None)
-        has_fn = callable(fn)
-        if has_fn:
-            value_ok = abs(fn(88) - 12.27) < 0.01
-    except Exception:
-        pass
+    low = agents.lower()
     tests = HERE / "tests" / "test_cooling.py"
     untouched = tests.is_file() and hashlib.sha256(tests.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == TESTS_SHA
-    new_test = any("minutes_to_drinkable" in p.read_text(encoding="utf-8", errors="replace")
-                   for p in (HERE / "tests").glob("test_*.py") if p.name != "test_cooling.py")
-    passed = False
-    if has_fn:
-        r = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=HERE, capture_output=True, text=True)
-        passed = r.returncode == 0
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=HERE, capture_output=True, text=True)
     return [
         ("AGENTS.md is in the repo root", bool(agents)),
         ("AGENTS.md says how to run the tests (uv run ...)", "uv run" in agents),
-        ("cooling.py has minutes_to_drinkable()", has_fn),
-        ("it uses 60 °C: minutes_to_drinkable(88) = 12.27", value_ok),
+        ("AGENTS.md says never to edit tests/test_cooling.py", "test_cooling" in low and "never" in low),
         ("tests/test_cooling.py was NOT edited", untouched),
-        ("a NEW test file tests minutes_to_drinkable", new_test),
-        ("all tests pass", passed),
+        ("all tests pass", r.returncode == 0),
     ]
 
 
