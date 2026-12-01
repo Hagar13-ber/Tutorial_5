@@ -9,6 +9,7 @@ import sys
 
 KM_PER_DAY = 150           # standard service, in km per day
 EXPRESS_KM_PER_DAY = 300   # express service, in km per day
+PACKING_DAYS = 2
 
 
 def transit_days(distance_km, express=False):
@@ -17,6 +18,11 @@ def transit_days(distance_km, express=False):
         raise ValueError("the distance must be more than 0 km")
     speed = EXPRESS_KM_PER_DAY if express else KM_PER_DAY
     return max(1, math.ceil(distance_km / speed))
+
+
+def total_wait_days(distance_km, express=False):
+    """Days from the order to the customer's door, including packing."""
+    return PACKING_DAYS + transit_days(distance_km, express)
 
 
 def main():
